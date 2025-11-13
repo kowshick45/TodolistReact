@@ -1,0 +1,9 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f9fc;
+  margin: 0;
+}
+
+.main-container {
+  padding-top: 20px;
+}

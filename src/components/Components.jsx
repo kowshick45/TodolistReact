@@ -1,24 +1,19 @@
-import React from 'react'
-import { Link, Navigate, useNavigate} from 'react-router-dom';
-import './Components.css'
+import React from "react";
+import { Link } from "react-router-dom";
+import "./Components.css";  // make sure this file exists!
 
 function Components() {
-   
   return (
-    <div>
-        <nav id="Navbar">
-           <h1>personal task manager</h1>
-           <ul  id='navbuttons'>
-           <Link to = "/">intro</Link>
-           <Link to = "/Home">Home</Link>
-           <Link to = "/History">History</Link>
-           <Link to = "/ongoing-task">current-task</Link>
-           </ul>
-        </nav>
-       
-
-    </div>
-  )
+    <nav className="navbar">
+      <h1 className="logo">My To-Do List</h1>
+      <div className="links">
+        <Link to="/">Home</Link>
+        <Link to="/ongoing">Ongoing</Link>
+        <Link to="/completed">Completed</Link>
+        <Link to="/history">History</Link>
+      </div>
+    </nav>
+  );
 }
 
-export default Components
+export default Components;

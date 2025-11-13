@@ -1,54 +1,71 @@
-import React from 'react'
-import Components from '../components/Components'
-import { Link } from 'react-router-dom'
-import { useState } from 'react'
+import React, { useState, useEffect } from "react";
+import "./Home.css";
 
-function Pages() {
-      
-     const [Task,setTask]=useState('')
-     const [Datetime,setDateTime] = useState('')
-     const [Tasklist,setTasklist]=useState([])
-     const [deletetask,setdeletetask]=useState([])
-     function addtask(){
-     if (Task === "" || Datetime === "")
-     {
-      alert("enter the Task and time");
-      return;
-     }
-  
-     const newTask={taskname:Task ,datetime:Datetime }
-     setTasklist([...Tasklist,newTask])
-    }
+function Home() {
+  const [task, setTask] = useState("");
+  const [tasks, setTasks] = useState([]);
 
-    function Deletetask(index) {
-      const deleted = Tasklist[index];
-      setdeletetask([...deletetask,deleted]);
-    const updatedList = [...Tasklist]; 
-    updatedList.splice(index, 1);     
-    setTasklist(updatedList);
-    }
-     
+  useEffect(() => {
+    const saved = JSON.parse(localStorage.getItem("tasks")) || [];
+    setTasks(saved);
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+  }, [tasks]);
+
+  const addTask = () => {
+    if (task.trim() === "") return alert("Enter a task");
+    const newTask = { text: task, status: "ongoing" };
+    setTasks([...tasks, newTask]);
+    setTask("");
+  };
+
+  const completeTask = (index) => {
+    const updated = [...tasks];
+    updated[index].status = "completed";
+    setTasks(updated);
+    const completed = JSON.parse(localStorage.getItem("completedTasks")) || [];
+    completed.push(updated[index]);
+    localStorage.setItem("completedTasks", JSON.stringify(completed));
+    deleteTask(index);
+  };
+
+  const deleteTask = (index) => {
+    const deleted = [...tasks];
+    const removed = deleted.splice(index, 1)[0];
+    setTasks(deleted);
+    const history = JSON.parse(localStorage.getItem("deletedTasks")) || [];
+    history.push(removed);
+    localStorage.setItem("deletedTasks", JSON.stringify(history));
+  };
+
   return (
-    <div>
+    <div className="home-container">
+      <h2>Add a Task</h2>
+      <div className="input-area">
+        <input
+          type="text"
+          value={task}
+          placeholder="Enter task..."
+          onChange={(e) => setTask(e.target.value)}
+        />
+        <button onClick={addTask}>Add</button>
+      </div>
 
-      <Components/>
-      <h1>home</h1>
-      <h3>Enter the appoinment</h3>
-     <input  type ="text" placeholder="Add a task" onChange={(e) => setTask(e.target.value)}></input>
-     <p>Enter the time and date of your appoinment</p>
-     <input type="datetime-local" placeholder='Add the time and date' onChange={(e) => setDateTime(e.target.value)}></input>
-     <button onClick={addtask}>Add Task</button>
-     <ul>
-       {Tasklist.map((item,index) => (
-        <li key={index}>Task:{item.taskname}
-                        date & time:{item.datetime}<button onClick={Deletetask}>Deletetask</button></li>))}
-
-
-
-
-     </ul>
-     </div>
-  )
+      <ul className="task-list">
+        {tasks.map((t, i) => (
+          <li key={i} className={`task-item ${t.status}`}>
+            <span>{t.text}</span>
+            <div>
+              <button onClick={() => completeTask(i)}>✔</button>
+              <button onClick={() => deleteTask(i)}>✖</button>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
 }
 
-export default Pages
+export default Home;

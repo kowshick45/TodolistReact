@@ -1,35 +1,24 @@
-#Navbar
-{
-    background-color: bisque;
-    display:block;
-     justify-content: space-between;
+.navbar {
+  background-color: #1e88e5;
+  color: white;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
-#navbuttons
-{
-    display: flex;
-    justify-content: space-around;
-   
+.navbar .logo {
+  font-size: 22px;
+  font-weight: bold;
 }
 
-a
-{
-    text-decoration: none;
-    text-transform: uppercase;
-    color:black;
-    margin-bottom: 20px;
-    transition: transform 0.3s; 
+.links a {
+  color: white;
+  margin-left: 15px;
+  text-decoration: none;
+  font-weight: 500;
 }
 
-a:hover
-{
-     color: rgba(0, 174, 255, 0.911);
-     transform: scale(1.1);
-
-}
-
-body
-{
-    text-align: center;
-    margin-top: 50px;
+.links a:hover {
+  text-decoration: underline;
 }

@@ -1,0 +1,28 @@
+.history-container {
+  text-align: center;
+  padding: 20px;
+}
+
+.history-container ul {
+  list-style: none;
+  padding: 0;
+}
+
+.history-container li {
+  background-color: #ffebee;
+  margin: 8px auto;
+  width: 60%;
+  padding: 10px;
+  border-left: 5px solid red;
+  border-radius: 5px;
+}
+
+.clear-btn {
+  background-color: #b71c1c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  margin-top: 15px;
+  cursor: pointer;
+}
