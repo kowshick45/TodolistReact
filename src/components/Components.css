@@ -1,0 +1,35 @@
+#Navbar
+{
+    background-color: bisque;
+    display:block;
+     justify-content: space-between;
+}
+
+#navbuttons
+{
+    display: flex;
+    justify-content: space-around;
+   
+}
+
+a
+{
+    text-decoration: none;
+    text-transform: uppercase;
+    color:black;
+    margin-bottom: 20px;
+    transition: transform 0.3s; 
+}
+
+a:hover
+{
+     color: rgba(0, 174, 255, 0.911);
+     transform: scale(1.1);
+
+}
+
+body
+{
+    text-align: center;
+    margin-top: 50px;
+}
